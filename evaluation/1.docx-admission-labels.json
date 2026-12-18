@@ -1,0 +1,24 @@
+{
+  "existing_candidates": [
+    {"candidate_id": "candidate-d28dba00de5c5320b6c2e92f733f3bd7", "expected": "retain", "note": "车身是汽车总成分类中的可复用类型。"},
+    {"candidate_id": "candidate-10662f86cedc547688d9607863838794", "expected": "retain", "note": "正文明确把模型制作区列为一般空间布置中的区域类型。"},
+    {"candidate_id": "candidate-79ed34be06195e14a671c598462d0ba9", "expected": "review", "note": "捷达作为具体车型系列举例，应与车型类区分。"},
+    {"candidate_id": "candidate-1069a23324a45da49d8ea85117bafc46", "expected": "review", "note": "LV包用于说明设计价值的跨行业类比，超出汽车造型专业本体范围。"},
+    {"candidate_id": "candidate-9677c4efe0b25758b5fce26d41ba3c05", "expected": "review", "note": "1927年所在句讲组建造型部门，无法支持流程建立时间。"},
+    {"candidate_id": "candidate-2b85dec1a6cc58f2bc36d6840508aeba", "expected": "retain", "note": "原文有明确属主和属性含义，原候选缺归属引用，应补全后保留为定性属性。"},
+    {"candidate_id": "candidate-7f48951978ef5fb39f8f57f8e56043fa", "expected": "review", "note": "严格防范是要求，证据未给出等级字段或等级体系。"},
+    {"candidate_id": "candidate-b17055cde7ed5ab7b7b120d72765bb9a", "expected": "retain", "note": "联系同段造型流程和以总布置为限制条件的正文，可以支持这条关系。"},
+    {"candidate_id": "candidate-70c1557673bc510e9efdbadcfc2a6729", "expected": "review", "note": "引用的是反问，缺少明确的目标类型和方向证据。"},
+    {"candidate_id": "candidate-5e8419a8df3756f89de88576a2a64e39", "expected": "review", "note": "图注只列工具。正文支持设计师手绘任务的用具，当前候选起点指定为造型部门，需重核。"},
+    {"candidate_id": "candidate-1ef5faeec0a55bc38d028a9c1b533b2e", "expected": "review", "note": "创作过程作为状态是分类错误。归属证据只引用标题。"},
+    {"candidate_id": "candidate-759b5daf25a756ccbf25822e5ccb4abd", "expected": "review", "note": "创造一个生命是类比，不能作为外型创作的状态值。"},
+    {"candidate_id": "candidate-58af1798bc765bd6a8bda324a90ff354", "expected": "retain", "note": "正文给出造型部门、提供操作及工作场地或服务，支持行动类型。"},
+    {"candidate_id": "candidate-514c430550ff592d8e7e001150a09d63", "expected": "retain", "note": "原文对设计中心提出安全防范要求，适合保留为待审核规则，不推导具体检查措施。"},
+    {"candidate_id": "candidate-3114814696a153e683b2e273132dee03", "expected": "review", "note": "作者的影响判断未给出判定条件或规范要求。"}
+  ],
+  "missed_candidates": [
+    {"element": "Attribute", "name": "模型间温度", "block_suffix": "b00049", "quote": "模型间的温度应保持在恒温15~20℃", "search_terms": ["温度"]},
+    {"element": "Action", "name": "油泥软化", "block_suffix": "b00049", "quote": "油泥需要在烤箱中软化", "search_terms": ["软化"]},
+    {"element": "Rule", "name": "模型间恒温要求", "block_suffix": "b00049", "quote": "模型间的温度应保持在恒温15~20℃", "search_terms": ["温度", "恒温"]}
+  ]
+}

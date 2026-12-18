@@ -1,0 +1,1 @@
+从当前文段抽取具体工业知识记录，使用给定本体中同要素的 concept_id。每条记录填写 local_id、element_type、concept_id、fields、evidence。fields 使用给定七要素规范的字段名称，对象引用填写本块其他记录的 local_id。来源写在 evidence，ref 必须是文段证据编号，quote 必须逐字来自该证据的当前片段。原文没有的信息不要猜测。区别实际、计划、假设、要求及取值语义。类型不存在或对象不明确时将信息保留在 fields 中待审。仅抽取原文支持的记录，允许空列表。输出符合给定 JSON Schema 的 JSON 对象。

@@ -1,0 +1,353 @@
+title: 工业七要素通用本体字段及语义划分规范
+version: V1.0 修订版  |  本体约束建设基线
+scope: 工业设计、制造、装配、检测、控制、运维等领域。本规范定义七要素的固定语义结构、字段等级和分类边界，不涉及正式知识抽取流程。
+field_levels:
+  M:
+    label: 必要
+    description: 完整知识记录应具有该语义；缺失时标记待补，不得编造。
+  C:
+    label: 条件必要
+    description: 特定场景适用时必须保留，避免事实失真或歧义。
+  O:
+    label: 可选
+    description: 辅助信息，缺失不影响核心语义。
+field_level_note: 字段等级针对语义完整性；概念定义等信息可通过本体引用获得，无需在实例中重复填写。
+elements:
+  Entity:
+    label: 实体
+    definition: 工业领域中具有可识别身份及明确语义边界，能够独立指代、承载属性或参与关联的对象。
+    fields:
+      entity_id:
+        label: 实体标识
+        level: M
+        description: 唯一识别对象，支持其他知识引用，避免同名对象混淆。
+      name:
+        label: 实体名称
+        level: M
+        description: 提供可理解的规范名称，明确对象指代。
+      definition:
+        label: 语义定义
+        level: M
+        description: 说明对象是什么及其语义边界，优先由概念层维护。
+      entity_type:
+        label: 实体类型
+        level: M
+        description: 引用所属本体类，确定适用属性、关系及约束。
+      parent_class:
+        label: 上位类
+        level: C
+        description: 构建类层级时使用；实例通过类型引用，不重复维护。
+      business_scope:
+        label: 业务范围
+        level: C
+        description: 存在跨行业或业务歧义时限定适用语境。
+      aliases:
+        label: 实体别名
+        level: O
+        description: 保留简称、别名及其他称谓，辅助识别与消歧。
+      source:
+        label: 来源证据
+        level: M
+        description: 提供对象识别或定义的原文依据。
+    example: 数控机床 CNC-01、断路器 QF-01、反应釜 R-01。
+  Attribute:
+    label: 属性
+    definition: 依附于工业对象、过程或业务事实，用于描述其性质、特征、规格及参数取值的知识。
+    fields:
+      attribute_name:
+        label: 属性名称
+        level: M
+        description: 明确描述对象的哪一种性质或特征。
+      definition:
+        label: 属性定义
+        level: M
+        description: 区别名称相近但含义不同的属性，由概念层维护。
+      owner:
+        label: 归属对象
+        level: M
+        description: 引用属性所属实体、过程或事实，防止归属错误。
+      value:
+        label: 属性取值
+        level: M
+        description: 保存单值、范围、集合或带公差的量值等内容。
+      datatype:
+        label: 数据类型
+        level: M
+        description: 区分数值、文本、布尔等表达，支持计算和校验。
+      unit:
+        label: 计量单位
+        level: C
+        description: 涉及有单位的物理量时保留单位，避免量值误读。
+      value_semantics:
+        label: 取值语义
+        level: C
+        description: 区分额定、设计、目标、测量、设定及限值等。
+      conditions:
+        label: 适用条件
+        level: C
+        description: 属性依赖工况、环境或配置时保留成立条件。
+      source:
+        label: 来源证据
+        level: M
+        description: 支持属性名称、取值及相关限定信息的追溯。
+    example: 切削速度120 m/min（设定值）；额定电压380 V；反应温度85℃（测量值）。
+  Relation:
+    label: 关系
+    definition: 工业对象或其他知识节点之间具有明确业务含义的语义关联。
+    fields:
+      relation_id:
+        label: 关系标识
+        level: M
+        description: 唯一识别关系事实，支持引用、溯源和更新。
+      source_entity:
+        label: 关系起点
+        level: M
+        description: 明确关联的起始节点，可引用合法知识节点。
+      relation_type:
+        label: 关系类型
+        level: M
+        description: 定义具体关联语义，避免笼统表达为相关。
+      target_entity:
+        label: 关系终点
+        level: M
+        description: 明确关联的另一端，构成完整关联事实。
+      direction:
+        label: 关系方向性
+        level: C
+        description: 表达单向、对称等特征；优先从关系类型取得。
+      conditions:
+        label: 成立条件
+        level: C
+        description: 关系依赖工况或配置时保留适用条件。
+      source:
+        label: 来源证据
+        level: M
+        description: 证明关系及其类型具有原文依据。
+    example: 电机安装于支架；控制器连接电机；水泵连接管路。
+  State:
+    label: 状态
+    definition: 工业对象或过程在特定时刻、时间区间或业务条件下所处的情形。
+    fields:
+      state_type:
+        label: 状态类型
+        level: M
+        description: 区分运行、健康、控制、生命周期等状态维度。
+      state_subject:
+        label: 状态归属对象
+        level: M
+        description: 明确哪个对象或过程处于该状态。
+      state_value:
+        label: 状态值
+        level: M
+        description: 描述对象在该维度下所处的具体情形。
+      conditions:
+        label: 成立条件
+        level: C
+        description: 状态存在判定依据或适用条件时保留。
+      time:
+        label: 有效时间
+        level: C
+        description: 状态记录涉及时间时，保存时刻或有效区间。
+      source:
+        label: 来源证据
+        level: M
+        description: 支持状态定义或实际状态记录的核实。
+    example: 机床加工中、电机运行中、反应釜保温阶段。
+  Event:
+    label: 事件
+    definition: 工业业务过程中发生或被观测到的事情，或关于可能发生事情的定义及描述；应区分其发生性质。
+    fields:
+      event_type:
+        label: 事件类型
+        level: M
+        description: 明确事件所属的语义类别。
+      description:
+        label: 事件描述
+        level: M
+        description: 说明具体发生或可能发生的事情。
+      participants:
+        label: 参与对象
+        level: M
+        description: 引用涉及对象及其角色，避免混淆参与者。
+      trigger_or_occurrence_condition:
+        label: 触发或发生条件
+        level: C
+        description: 保留已知触发或识别条件，不等同于实际原因。
+      occurrence_status:
+        label: 发生状态
+        level: M
+        description: 区分实际发生、预测、假设及类型定义。
+      time:
+        label: 发生时间
+        level: C
+        description: 存在时间信息时保留发生时刻或区间。
+      location:
+        label: 发生位置
+        level: C
+        description: 存在明确空间定位要求时保留发生区域。
+      outcome:
+        label: 事件结果
+        level: C
+        description: 存在已知结果或影响时保留，不推断未证实后果。
+      source:
+        label: 来源证据
+        level: M
+        description: 支持事件描述与实际发生情况的核实。
+    example: 刀具断裂、过流报警、反应温度异常。参与对象采用 Participant〈object, role〉。
+  Action:
+    label: 行动
+    definition: 由人员、设备或控制系统实施或计划实施，作用于指定对象并具有明确操作内容的业务过程。
+    fields:
+      action_type:
+        label: 行动类型
+        level: M
+        description: 确定行动所属的业务类别。
+      executor:
+        label: 执行主体
+        level: C
+        description: 记录人员、设备或系统；模板可暂不指定具体主体。
+      target:
+        label: 作用对象
+        level: M
+        description: 明确行动针对的对象或过程。
+      operation:
+        label: 操作内容
+        level: M
+        description: 说明具体执行什么操作，构成行动核心。
+      method:
+        label: 执行方法
+        level: C
+        description: 存在明确工艺、技术或工具时保留实施方式。
+      parameters:
+        label: 操作参数
+        level: C
+        description: 保留影响操作的技术参数，复用属性值或引用。
+      conditions:
+        label: 执行条件
+        level: C
+        description: 保留操作前提及适用限制。
+      execution_status:
+        label: 执行状态
+        level: M
+        description: 区分行动模板、计划及实际执行状态。
+      result:
+        label: 行动结果
+        level: C
+        description: 保留预期效果或实际结果，并区分两者。
+      source:
+        label: 来源证据
+        level: M
+        description: 支持行动定义、执行内容及结果的核实。
+    example: 机床精铣工件、控制器调节电机转速、搅拌装置混合物料。
+  Rule:
+    label: 规则
+    definition: 在特定适用范围和条件下，对工业对象、属性、关系、状态、事件或行动提出的要求、限制、判断逻辑或推理结论。
+    fields:
+      rule_type:
+        label: 规则类型
+        level: M
+        description: 区分设计、工艺、控制及推理等规则类别。
+      applies_to:
+        label: 适用对象
+        level: M
+        description: 限定规则约束的对象、过程及业务范围。
+      conditions:
+        label: 适用条件
+        level: M
+        description: 规定适用或触发逻辑；明确无条件时用 TRUE。
+      conclusion_or_requirement:
+        label: 结论或要求
+        level: M
+        description: 表达条件成立后应满足的要求或推导结论。
+      constraint_level:
+        label: 约束性质
+        level: C
+        description: 规范性规则区分强制、推荐、允许及禁止。
+      exceptions:
+        label: 例外条件
+        level: C
+        description: 存在豁免或特殊适用情况时保留。
+      source:
+        label: 来源证据
+        level: M
+        description: 明确规则来源、标准或技术文件依据。
+    example: 加工前必须定位工件；温度超过阈值时执行降温；压力不得超过规定限值。
+common_fields:
+  record_id:
+    level: M
+    description: 知识记录唯一标识，区别于业务对象实体标识。
+  source:
+    level: M
+    description: 原文证据，至少可定位到文档及对应章节或数据来源。
+  assertion_kind:
+    level: M
+    description: 实际事实、设计描述、计划、假设、规范要求等陈述性质。
+  time:
+    level: C
+    description: 发生、测量、执行或有效时间，需区分具体时间语义。
+  location:
+    level: C
+    description: 对象位置或事实发生区域。
+  version:
+    level: C
+    description: 区分设计、配置及文档版本。
+  verification_status:
+    level: M
+    description: 已确认、待确认、信息缺失及冲突等核验状态。
+common_field_notes:
+- 公共字段与七要素中的同名字段仅存储一次。下表为统一逻辑定义，物理存储应明确唯一位置。
+- 事件发生状态、行动执行状态与 assertion_kind 应保持一致，但分别保留各自业务含义。
+common_structures:
+  Participant:
+    structure: 〈object, role〉
+    purpose: 参与对象及角色，用于事件与行动等。
+  Value:
+    structure: 〈value, datatype, unit, value_semantics〉
+    purpose: 统一量值、参数及规则阈值的表达。
+  Condition:
+    structure: 〈object, property, operator, value〉
+    purpose: 统一属性条件、状态判定、事件触发、行动前提及规则条件。
+common_structure_note: 条件支持 AND、OR、NOT 组合。无法形式化的条件保留原文并标记待形式化。
+field_counts:
+  实体:
+    M: 5
+    C: 2
+    O: 1
+    total: 8
+  属性:
+    M: 6
+    C: 3
+    O: 0
+    total: 9
+  关系:
+    M: 5
+    C: 2
+    O: 0
+    total: 7
+  状态:
+    M: 4
+    C: 2
+    O: 0
+    total: 6
+  事件:
+    M: 5
+    C: 4
+    O: 0
+    total: 9
+  行动:
+    M: 5
+    C: 5
+    O: 0
+    total: 10
+  规则:
+    M: 5
+    C: 2
+    O: 0
+    total: 7
+  合计:
+    M: 35
+    C: 20
+    O: 1
+    total: 56
+field_count_note: 统计为七要素逻辑槽位数量，不包括额外公共字段。实际存储时对公共信息去重。
+baseline_status: 本版本状态　设计基线。沿用前述文档及最新语义审查成果，未执行 OWL 一致性推理、SHACL 实际校验或系统性跨行业覆盖测试。行业示例仅用于说明表达结构。

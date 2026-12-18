@@ -1,0 +1,23 @@
+schema_version: "1.0"
+principles:
+  independent_of_seven_elements: 超边是公共复杂语义表达机制，不属于任一七要素类别。
+  cross_element_references: 同一超边可以引用属于不同七要素的知识节点。
+  no_full_category_coverage: 不要求一条超边包含全部七要素。
+  independent_identity_and_meaning: 一条超边具备独立业务语义和唯一标识。
+  dynamic_roles: 按文档与具体业务语义定义超边类型、参与角色及角色约束。
+  node_count_is_not_a_criterion: 不能仅根据参与节点数量决定是否采用超边。
+  preserve_joint_meaning: 拆成独立关系会丢失整体业务语义时，才考虑采用超边。
+  reuse_existing_nodes: 已有事件、行动或规则节点足以保留完整语义时，复用该节点，避免重复记录。
+binary_relationship: 普通二元关联继续使用 Relation。
+concept_level:
+  model: HyperedgeType
+  purpose: 用于本体构建，定义有文档依据的角色、参数、条件及约束。
+  fields: [type_id, name, definition, role_definitions, parameter_definitions, condition_definitions, constraints, source]
+  qualifier_fields: [version, verification_status]
+  uncertain_constraint_policy: 未知基数显式标记或留待确认。仅已确认类型下已确认角色的明确基数和允许概念类型可作实例校验。
+instance_level:
+  model: Hyperedge
+  purpose: 用于当前本体验证的样例及后续知识抽取。
+  fields: [hyperedge_id, hyperedge_type, definition, participants, parameters, conditions, source]
+  qualifier_fields: [assertion_kind, verification_status, time, location, version]
+  parameter_reference_policy: 已有属性事实通过 attribute_ref 引用；内联参数使用 value 和 datatype。角色有多位参与者时使用 owner_node_ref 定位具体归属。
